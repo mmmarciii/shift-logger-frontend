@@ -17,6 +17,7 @@ import { ShiftService } from './shift.service';
 @Component({
   selector: 'app-root',
   standalone: true,
+  styleUrl: './app.component.css',
   imports: [
     CommonModule,
     MatCardModule, 
@@ -32,8 +33,19 @@ import { ShiftService } from './shift.service';
 
     <div class="container" style="padding: 20px;">
       <mat-card>
-        <mat-card-header>
-          <mat-card-title style="margin-bottom: 20px; color: white;">Actual Shifts</mat-card-title>
+        <mat-card-header class="custom-card-header">
+          <mat-card-title>Actual Shifts</mat-card-title>
+          
+          <span class="spacer"></span>
+
+          <mat-card-actions>
+            <button mat-raised-button color="accent" (click)="loadShifts()">
+              <mat-icon>refresh</mat-icon> Refresh
+            </button>
+            <button mat-raised-button color="primary" (click)="addShift()">
+              <mat-icon>add</mat-icon> Add new
+            </button>
+          </mat-card-actions>
         </mat-card-header>
         
         <mat-card-content>
@@ -81,15 +93,6 @@ import { ShiftService } from './shift.service';
             <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
           </table>
         </mat-card-content>
-        
-        <mat-card-actions style="padding: 16px;">
-          <button mat-raised-button color="accent" style="margin-right: 16px;" (click)="loadShifts()">
-            <mat-icon>refresh</mat-icon> Refresh
-          </button>
-          <button mat-raised-button color="primary" (click)="addShift()">
-            <mat-icon>add</mat-icon> Add new
-          </button>
-        </mat-card-actions>
       </mat-card>
     </div>
   `
